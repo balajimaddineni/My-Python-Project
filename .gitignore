@@ -2,3 +2,7 @@ __pycache__/
 *.py[cod]
 .env
 trustvault-data/
+node_modules/
+dist/
+coverage/
+.vercel/

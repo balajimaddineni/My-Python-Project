@@ -1,0 +1,22 @@
+{
+  "name": "trustvault",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev --workspace @trustvault/api\" \"npm run dev --workspace @trustvault/web\"",
+    "build": "npm run build --workspace @trustvault/api && npm run build --workspace @trustvault/web",
+    "test": "npm run test --workspace @trustvault/api",
+    "postinstall": "npm run db:generate",
+    "db:generate": "npm run db:generate --workspace @trustvault/api",
+    "db:migrate": "npm run db:migrate --workspace @trustvault/api"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.2"
+  },
+  "engines": {
+    "node": ">=20.15"
+  }
+}

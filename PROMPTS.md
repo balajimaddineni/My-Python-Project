@@ -48,13 +48,29 @@ and a tamper-evident audit trail hard gates.
 - The user supplied the evaluation rubric and authorized building against it:
   security/test evidence, end-to-end flows, prompt disclosure, migrations,
   configuration, deployment/demo, and hard gates G1/G2/G4/G5.
+- “Implement the TrustVault authentication module” — this established the
+  React/Express/PostgreSQL auth slice while preserving the original Python
+  demo.
+- “Implement the secure document upload module for TrustVault” — add private
+  Supabase Storage uploads, metadata, server-side ownership checks, and
+  integration tests.
+- “Implement document sharing and permission management” — add owner-managed
+  `VIEW_ONLY` and `DOWNLOAD` grants, immediate server-side revocation, and
+  audit events; do not use reusable signed read URLs.
+- “Implement the TrustVault audit logging module” — record document actions
+  and denied access with outcomes and non-sensitive request metadata; expose a
+  read-only, filtered dashboard and add document deletion auditing.
 
 ## AI-assisted work and verification
 
 AI assistance produced the initial Python/SQLite server-rendered app and then
 helped add migration tracking, security tests, threat documentation, and demo
-instructions in response to the rubric. The tests are executable checks, not
-claims derived from code generation. Run:
+instructions in response to the rubric. It then added the React/Express
+authentication, document-upload, sharing, and audit modules. The new
+TypeScript/PostgreSQL integration tests have not been run in the current
+environment because Node.js/npm and Docker/PostgreSQL are unavailable; they
+are not claimed as passing. The original Python tests remain executable
+checks. Run:
 
 ```powershell
 python -m unittest discover -s tests -v
