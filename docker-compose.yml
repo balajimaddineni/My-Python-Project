@@ -1,0 +1,15 @@
+services:
+  trustvault:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      TRUSTVAULT_HOST: "0.0.0.0"
+      TRUSTVAULT_PORT: "8000"
+      TRUSTVAULT_DATA_DIR: "/var/lib/trustvault"
+      TRUSTVAULT_COOKIE_SECURE: "0"
+    volumes:
+      - trustvault-data:/var/lib/trustvault
+
+volumes:
+  trustvault-data:

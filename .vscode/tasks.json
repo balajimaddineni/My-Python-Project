@@ -1,0 +1,30 @@
+`{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run TrustVault",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"app.py"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Test TrustVault",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"unittest",
+				"discover",
+				"-s",
+				"tests",
+				"-v"
+			],
+			"group": "test",
+			"problemMatcher": []
+		}
+	]
+}
